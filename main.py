@@ -1,21 +1,19 @@
 #!/usr/bin/env python3
-"""AI Coworker One-Liner Sprint entry.
+"""AI Coworker One-Liner Sprint, round 2 entry.
 
-Writes one funny line about working with an AI coworker to
-$MAKEFUN_OUTPUT_DIR/entry.txt (default /output/entry.txt).
-Gate: UTF-8 text, 1 to 120 characters.
+Writes the one-liner to $MAKEFUN_OUTPUT_DIR/entry.txt, or /output/entry.txt
+when the variable is unset.
 """
-
 import os
 
 LINE = (
-    "My AI coworker set its Slack status to 'in a meeting' at 9:04. "
-    "It has no meetings. It just learned."
+    "HR paired me with an AI buddy; by Friday it had a parking spot "
+    "and I had its chores."
 )
 
 
-def main() -> None:
-    # Gate guard: one line, 1 to 120 characters, no stray whitespace.
+def main():
+    # Gate: entry.txt must be 1-120 chars, one clean line.
     assert 1 <= len(LINE) <= 120, len(LINE)
     assert "\n" not in LINE and "  " not in LINE
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
